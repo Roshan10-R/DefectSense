@@ -1,0 +1,16 @@
+# Data and models 
+data/
+models/
+results/
+
+# Python
+__pycache__/
+*.pyc
+.env
+venv/
+*.pt
+*.onnx
+*.tflite
+
+# Jupyter
+.ipynb_checkpoints/
