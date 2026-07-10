@@ -1,24 +1,26 @@
 from ultralytics import YOLO
 
 def export():
-    model = YOLO("models/training/defectsense_v1/weights/best.pt")
+    model = YOLO("runs/detect/models/training/defectsense_v1-6/weights/best.pt")
 
-    # Export to ONNX
-    model.export(
+    # ONNX
+    onnx_path = model.export(
         format="onnx",
         imgsz=640,
         simplify=True,
         opset=12,
     )
-    print("ONNX export complete → models/training/defectsense_v1/weights/best.onnx")
+    print(f"ONNX exported to {onnx_path}")
 
-    # Export to TFLite 
-    model.export(
-        format="tflite",
-        imgsz=640,
-        int8=False,   
-    )
-    print("TFLite export complete")
+    # LiteRT (only works on Linux/macOS)
+    try:
+        litert_path = model.export(
+            format="litert",
+            imgsz=640,
+        )
+        print(f"LiteRT exported to {litert_path}")
+    except Exception as e:
+        print(f"Skipping LiteRT export: {e}")
 
 if __name__ == "__main__":
     export()
