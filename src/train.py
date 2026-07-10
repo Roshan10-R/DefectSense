@@ -1,4 +1,7 @@
 from ultralytics import YOLO
+
+print("YOLO imported:", YOLO)
+
 import yaml
 import os
 
